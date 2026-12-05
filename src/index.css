@@ -1,0 +1,165 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/fraunces";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+
+  --color-canvas: #f4f1e8;
+  --color-surface: #fffdf8;
+  --color-ink: #17251e;
+  --color-moss: #30483c;
+  --color-muted: #69726b;
+  --color-line: #ded9cb;
+  --color-lime: #d8f27f;
+  --color-lime-strong: #b8db4f;
+  --color-coral: #e8704c;
+  --color-haze: #edf0e7;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  textarea,
+  input {
+    font: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #d8f27f;
+    color: #17251e;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5a7b39;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cec9ba transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cec9ba;
+    border-radius: 999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(23, 37, 30, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 37, 30, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .chat-paper {
+    background-color: #faf8f1;
+    background-image: radial-gradient(rgba(23, 37, 30, 0.07) 0.65px, transparent 0.65px);
+    background-size: 14px 14px;
+  }
+
+  .animate-rise {
+    animation: rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade {
+    animation: fade 240ms ease-out both;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 1.7s ease-in-out infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
