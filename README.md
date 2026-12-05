@@ -135,6 +135,19 @@ repository, or `--check` for an offline preflight. Never put credentials in chat
 command arguments, Git URLs, or tracked files. GitHub sync publishes the source;
 the running application and its server-side API key belong on your hosting service.
 
+## Deployment
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the frontend
+for the `/sift/` project path and deploys it to GitHub Pages on pushes to `main`.
+In repository settings, set **Pages → Build and deployment → Source** to
+**GitHub Actions**. The first successful workflow publishes the site at
+<https://hamdaanabaad-sudo.github.io/sift/>.
+
+GitHub Pages hosts only the static frontend; it does not run the Express tutor API.
+When the API is unavailable, the app uses its labelled in-browser local engine.
+For AI-backed tutoring, deploy the Node.js server using the instructions above on
+a host that supports Node.js.
+
 ## Testing
 
 Backend suites (`npm run test:server`, 58 tests):
