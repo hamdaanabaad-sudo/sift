@@ -34,6 +34,16 @@ export interface HealthResponse {
   uptimeSec: number;
 }
 
+export interface SolverMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface SolverResponse {
+  answer: string;
+  ai: AiInfo;
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -49,8 +59,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     if (!response.ok) {
       const body = (await response.json().catch(() => null)) as {
         error?: string;
+        message?: string;
       } | null;
-      throw new Error(body?.error ?? `Request failed (${response.status})`);
+      throw new Error(body?.message ?? body?.error ?? `Request failed (${response.status})`);
     }
     return (await response.json()) as T;
   } finally {
@@ -83,6 +94,16 @@ export function apiSolution(sessionId: string): Promise<TurnResponse> {
   return request<TurnResponse>("/api/tutor/solution", {
     method: "POST",
     body: JSON.stringify({ sessionId }),
+  });
+}
+
+export function apiSolve(
+  question: string,
+  history: SolverMessage[],
+): Promise<SolverResponse> {
+  return request<SolverResponse>("/api/solve", {
+    method: "POST",
+    body: JSON.stringify({ question, history }),
   });
 }
 
