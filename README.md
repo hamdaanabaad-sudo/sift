@@ -2,7 +2,8 @@
 
 **Teach, don’t tell.** Sift is a Socratic tutor for a Binary Search practice problem.
 It assesses a learner’s written trace, identifies the missing reasoning, and responds
-with a targeted nudge instead of the answer.
+with a targeted nudge instead of the answer. The Practice page also includes a
+general problem-solving mode for coding, mathematics, science, and other questions.
 
 ## The learning experience
 
@@ -58,10 +59,13 @@ npm run dev:server          # API on :8787
 | `GET /api/tutor/session/:id` | Restore a run (refresh-safe) |
 | `POST /api/tutor/turn` | Submit a learner message |
 | `POST /api/tutor/solution` | Explicit Show Solution action |
+| `POST /api/solve` | Solve a general question using the configured AI provider |
 
 The server holds the authoritative session state (turns, hints, clarification,
 transcript) in an in-memory store with a 30-minute TTL, so limits cannot be bypassed
 from the client. Requests are rate-limited per IP and bodies are size-capped.
+General questions are sent to the configured AI provider and are not stored in a
+server session. The solver is unavailable when no provider is configured.
 
 ### AI integration and prompt design
 
@@ -145,8 +149,18 @@ In repository settings, set **Pages → Build and deployment → Source** to
 
 GitHub Pages hosts only the static frontend; it does not run the Express tutor API.
 When the API is unavailable, the app uses its labelled in-browser local engine.
-For AI-backed tutoring, deploy the Node.js server using the instructions above on
-a host that supports Node.js.
+To enable the API and AI-backed tutor:
+
+1. Create a Render Blueprint from this repository and deploy `render.yaml`.
+   Enter your Gemini key in Render's secret prompt; do not commit it.
+2. Copy the deployed API service URL from Render.
+3. In the GitHub repository, open **Settings → Secrets and variables → Actions →
+   Variables** and create `VITE_API_URL` with that API URL (no trailing slash).
+4. Re-run the **Deploy to GitHub Pages** workflow from the Actions tab. The API's
+   CORS allowlist is configured for the Pages site in `render.yaml`.
+
+The backend and Pages frontend are deployed separately. Setting the local
+`.env.example` value alone does not configure either hosted service.
 
 ## Testing
 
