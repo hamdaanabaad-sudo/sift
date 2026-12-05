@@ -9,6 +9,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { PracticePanel } from "./components/PracticePanel";
+import { ProblemSolver } from "./components/ProblemSolver";
 import { TutorPanel } from "./components/TutorPanel";
 import {
   apiCreateSession,
@@ -41,6 +42,7 @@ export default function App() {
   const [thinking, setThinking] = useState(false);
   const [pendingText, setPendingText] = useState<string | null>(null);
   const [conceptOpen, setConceptOpen] = useState(false);
+  const [solverMode, setSolverMode] = useState(false);
   const [aiStatus, setAiStatus] = useState<AiStatus>("connecting");
   const timerRef = useRef<number | null>(null);
   const backendModeRef = useRef<BackendMode>("connecting");
@@ -239,6 +241,50 @@ export default function App() {
       >
         {page === "practice" && (
           <div className="animate-rise">
+            <div
+              className="mb-5 inline-flex rounded-full border border-line bg-white/70 p-1"
+              aria-label="Choose a learning mode"
+            >
+              <button
+                type="button"
+                aria-pressed={!solverMode}
+                onClick={() => setSolverMode(false)}
+                className={`min-h-9 rounded-full px-4 text-[10px] font-bold transition-colors ${
+                  !solverMode
+                    ? "bg-ink text-white"
+                    : "text-muted hover:bg-[#f1eee5] hover:text-ink"
+                }`}
+              >
+                Guided practice
+              </button>
+              <button
+                type="button"
+                aria-pressed={solverMode}
+                onClick={() => setSolverMode(true)}
+                className={`min-h-9 rounded-full px-4 text-[10px] font-bold transition-colors ${
+                  solverMode
+                    ? "bg-ink text-white"
+                    : "text-muted hover:bg-[#f1eee5] hover:text-ink"
+                }`}
+              >
+                Solve anything
+              </button>
+            </div>
+            {solverMode ? (
+              <>
+                <section className="mb-5 sm:mb-6">
+                  <h1 className="text-balance font-display text-[34px] font-medium leading-[1.02] tracking-[-0.03em] text-ink sm:text-[42px] lg:text-[45px]">
+                    Bring a{" "}
+                    <em className="font-normal italic text-moss">problem.</em>
+                  </h1>
+                  <p className="mt-1.5 text-[11.5px] leading-[1.55] text-muted sm:text-[12px]">
+                    Get help with coding, math, science, and more.
+                  </p>
+                </section>
+                <ProblemSolver />
+              </>
+            ) : (
+              <>
             <section className="mb-5 sm:mb-6">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/60 px-2 py-1 text-[8.5px] font-bold uppercase tracking-[0.12em] text-muted">
                 <CircleDot size={9} className="text-[#7c9949]" />
@@ -278,6 +324,8 @@ export default function App() {
                 />
               </div>
             </div>
+              </>
+            )}
           </div>
         )}
 
