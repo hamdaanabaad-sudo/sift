@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Only the two sanitized environment templates are publishable.
+.env
+.env.*
+!.env.example
+!.env.development
+*.pem
+*.key
+*.p12
+.npmrc
+
+# .env.development and .env.example contain no secrets and are tracked.
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Test / coverage artifacts
+.tmp/
+coverage/
+.nyc_output/
+*.lcov
+
+# Playwright
+playwright-report/
+test-results/
+.blob-report/
+playwright/.cache/
